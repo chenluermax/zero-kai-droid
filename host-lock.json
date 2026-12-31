@@ -1,0 +1,85 @@
+{
+  "upstream": "edb8b502185bb4a67af652296adb93d1d669654f",
+  "files": {
+    "nxnative/dm/android/front_android.c": {
+      "source": "484b6813a80117366d4e3b0024933b4998a1f0be566a20acbeebe69d05cf7d0e",
+      "patched": "685e914887e94b4f6bb9a3f6c051e75a17614ae9e9b175d48382db4ece0f2b38"
+    },
+    "nxnative/dm/android/gfx_vk_core.c": {
+      "source": "f8e59e9ea645b2ff7c94fb6766d6e53588e44fb1e3cdfcb01330c149beaaec17",
+      "patched": "4013a272861caf515b01e41a26014b492599d5ec19a915c939dba52cc54c4473"
+    },
+    "nxnative/dm/android/gfx_vk_exec_copies.inc": {
+      "source": "d397f3ed4b0e09cb0aca8149103577e3bde53023d04eb2c22fc69cfba3414aa1",
+      "patched": "dd93dd9498e30b4564cd680b50b39ab93b720ff7695c81ce7d2b502ee1ba9c50"
+    },
+    "nxnative/dm/android/gfx_vk_exec_descriptors.inc": {
+      "source": "df1add9f7ff9827a436fac6faf9c6943dea4d4f46c74a568a904b042ac8a6c19",
+      "patched": "3ed5a18e4a63f0f16697147253f78da2042454509610f44eb0605d0248ded130"
+    },
+    "nxnative/dm/android/gfx_vk_exec_draws.inc": {
+      "source": "b81ffbbc2b63c342460948336490c01573123da70e0db4df9161f8d3aa75e5a1",
+      "patched": "7c71ac33b5ae3edadcfff141e70838a6a3df4667bf6bc7d83313b817027b18d5"
+    },
+    "nxnative/dm/android/gfx_vk_exec_passes.inc": {
+      "source": "84d16b8995be5fd74722c3365f221adab1ab15521dc112d7d0710b7b4e85735a",
+      "patched": "d9fa278d33976f08d0144c7b3975e46ec9d66cc87fdc957d2896435e110c2f81"
+    },
+    "nxnative/dm/android/gfx_vk_exec_pipelines.inc": {
+      "source": "309dc4eb0c667163a898f83792532fce61b066f9c312d414e5925795cd283d6d",
+      "patched": "90f0da0b68f2471ad4173736e486d690c3f949681e70d82bde03864b5a332db8"
+    },
+    "nxnative/dm/android/gfx_vk_exec_render_cond.inc": {
+      "source": "53c0dd1361fdfe26c77af5743c2500b10a212dc223c4e99d8e0d1fb30ba0ebe4",
+      "patched": "05b205b6c40b3d9b968345e76468668c6b5bfed946d39cb311c9ef0a682d6afe"
+    },
+    "nxnative/dm/android/gfx_vk_exec_xfb.inc": {
+      "source": "40ad91f2d36b463648158ce8f28ec23716d69cd0998b2109e165fe938000fc6a",
+      "patched": "8355036f1761acf0f7eb946a18b738a1341d7f27160b31a6799f7d3db273a427"
+    },
+    "nxnative/dm/android/gfx_vk_pipeline_cache.inc": {
+      "source": "f1d4d0fea97372bffd521f720b2f1e4ec47acc4e1613ca3976c3d54471dacd71",
+      "patched": "94a4c33b0163010c4907b86bdb09548cb8b2789305d16d9755193bf0d00ef51f"
+    },
+    "nxnative/dm/android/gfx_vk_present.c": {
+      "source": "5627e6ea3dd4a40999220c7b1cc8409aff7bc103dca1d7715e69ac55c89af554",
+      "patched": "915003b9bdb082a97691d6389915b5d290fc70831a1ef533a74d66cc53979e7b"
+    },
+    "nxnative/dm/android/gfx_vk_shader.c": {
+      "source": "44218042b3d23067029b6d67c9701cdda4800cdb38bd204227d932c803ba8a9c",
+      "patched": "b4ccbf353f9e269a0a660a3f3a5d60e43858305689df719fca5cba247da9daf1"
+    },
+    "nxnative/dm/android/gfx_vk_tex.c": {
+      "source": "d9ec5e175384d6edabfe339e011e9518e929b00b6e52b2f47cba84155bedb73b",
+      "patched": "62e287031bd683b8f0b99a78dbf6fa3344b690d088528c113edbab9d6f0d081d"
+    },
+    "nxnative/dm/android/movie_avc.c": {
+      "source": "27d3aafd3199a95160fbda6919488956d61dbe931ffb8c2713630dae8c0e402f",
+      "patched": "25f6da2ced7977e7bd308dd7610a02498f93af42ef5054bd4a49dcc868b6dc94"
+    },
+    "nxnative/dm/android/overlay_layout.h": {
+      "source": "10e29280e2a27418a8308b01595472dd4377676a86c80e4a9f673235ca273a19",
+      "patched": "84fbacbe802a02912f3c642edd62af6ada1073f9633105e2271594330d20bf70"
+    },
+    "nxnative/dm/gfx/nvn/hle_nvn.c": {
+      "source": "1d70fb307a51b7cf1458c5af05633e4db1b39c84fa9d8a2e87cea59d6e95436a",
+      "patched": "2f6ad6337ac79a29d54a7746c7c04c7263eecd79f54792d0518c97fabb8db7aa"
+    },
+    "nxnative/dm/host/hle_glslc.c": {
+      "source": "184593626be1b6238784fdd35746548d330aeb5c7655c9b100a2976bae3480c8",
+      "patched": "98c51212e317407e2ccf1cf28b178e766b98d1bd044a8521bc96f2fb3073a6be"
+    },
+    "nxnative/dm/host/hle_hid.c": {
+      "source": "f43b7bc1847bef6748e88cee135da47a6521181bda470670cdd9c3534c355a6c",
+      "patched": "97d4091aee83dc73dd48128def5848d742ee1891578193e95c352f7a272ad52a"
+    },
+    "nxnative/dm/host/hle_ldn.c": {
+      "source": "4806e10c52c7f96ab00098bfca1c0c77c1bc2d60c38b91804066b028ffdeb423",
+      "patched": "61d1f150ed7f2f43306efc2dc7ce48e96cfdca6cfef032b47d409135d1996e9c"
+    },
+    "nxnative/dm/host/hle_movie.c": {
+      "source": "d0a9b5b5e13737ff983e22bb0219dc64da693d026dfba2f2137db1e3755fc0d1",
+      "patched": "fd30e475fb058dce884df62e89453b4ca43790b6cd240a7ebb57c1be96cffa05"
+    }
+  }
+}
