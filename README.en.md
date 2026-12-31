@@ -1,38 +1,35 @@
 # Trails from Zero: Kai · AYN Thor
 
-[简体中文](README.md) · [Guide branch](https://github.com/chenluermax/zero-kai-thor/tree/feature/thor-guide/ns/android/guide) · [Notices](THIRD_PARTY_NOTICES.md)
+[简体中文](README.md) · [Lower-screen reader guide](https://github.com/chenluermax/zero-kai-droid/blob/feature/thor-guide/ns/android/guide/README.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-**Private source review.** Android host patches for the Asian Chinese 1.0.1 build and an optional offline reader on the lower screen of the AYN Thor. This is an unofficial engineering project, **not a playable download**.
+This project provides **native Android compatibility patches** for the Asian Chinese edition of *Trails from Zero: Kai* (1.0.1) on AYN Thor, plus an optional **offline guide reader**. Control the game on the upper screen with the gamepad and browse chapters or zoom in on maps by touch on the lower screen. Reading position is independent of game saves.
 
-No game content, APK, keys, firmware, driver binaries, fonts, cover art, walkthrough text or illustrations are included.
+This is an unofficial source project. You can check the patches, reproduce the modified host sources or compile the reader on a computer. **No game or installable APK is included.**
 
-## Branches
+## Choose a branch
 
-- [`main`](https://github.com/chenluermax/zero-kai-thor/tree/main) is the frozen Movie baseline. It covers Vulkan draws and textures, handheld and docked displays, app-local driver selection, AAudio, movie output, controller mappings and the host menu.
-- [`feature/thor-guide`](https://github.com/chenluermax/zero-kai-thor/tree/feature/thor-guide) adds the run-03 lower-screen reader to that same baseline. Navigate by chapter, day, heading or illustration, resize text from 16 to 30 sp, pan and zoom, and resume reading. The device owner confirmed that tapping to open works. The reader does not infer game progress.
+| Branch | Features | Offline check requirements |
+| --- | --- | --- |
+| [`main`](https://github.com/chenluermax/zero-kai-droid/tree/main) | Vulkan rendering and textures, handheld and docked display modes, app-local driver selection, AAudio, video playback, controller mapping and the host menu | Python 3.12 |
+| [`feature/thor-guide`](https://github.com/chenluermax/zero-kai-droid/tree/feature/thor-guide) | The same host patches plus a reader with chapter, day, section and illustration indexes, 16–30 sp text, image zoom and reading-position restore | Python 3.12, Pillow and JDK 17 |
 
-## Quick check
+## Quick start
 
-Run from the repository root with Python 3.12. No game, network or Android device is needed.
+Run the following from the root of your chosen branch. The basic checks need no upstream checkout, game files, network or Android device.
 
 ```sh
 python3 -IB tools/check.py
 ```
 
-This verifies the digests of 36 host modules, checks Python syntax and runs six synthetic archive tests. These tests are not signature verification.
-
-To review the reader, install Pillow and JDK 17 locally, then switch branches:
+On `feature/thor-guide` the same command also runs the reader tests. With Android SDK Platform 34 installed, you can compile the Android reader sources as part of the check:
 
 ```sh
-git switch feature/thor-guide
-python3 -IB tools/check.py
+python3 -IB tools/check.py --android-jar /path/to/sdk/platforms/android-34/android.jar
 ```
 
-See the [reader notes](https://github.com/chenluermax/zero-kai-thor/blob/feature/thor-guide/ns/android/guide/README.md).
+## Reproduce the host patches
 
-## Reproduce the host changes
-
-Supply a pristine checkout of [nx2android at the pinned commit](https://github.com/shirai91/nx2android/tree/edb8b502185bb4a67af652296adb93d1d669654f) with original LF line endings. Point to the directory containing `nxnative/`. Only source files are needed.
+Supply an authorized, unmodified checkout of [the pinned nx2android revision](https://github.com/shirai91/nx2android/tree/edb8b502185bb4a67af652296adb93d1d669654f). Keep LF line endings and point `UPSTREAM` to the directory containing `nxnative/`.
 
 ```sh
 UPSTREAM=/path/to/nx2android
@@ -40,19 +37,18 @@ python3 -IB tools/replay_host.py "$UPSTREAM"
 python3 -IB tools/replay_host.py "$UPSTREAM" --output ../thor-host-overlay
 ```
 
-The first command verifies the [input and output digests](host-lock.json) in memory. The second writes only the 20 modified files, preserving their relative paths, to a **new directory outside both source trees**. It does not change the input, build an APK or install anything. App assembly still requires separately authorized local inputs that are not in this repository.
+The first invocation verifies the [input and output SHA-256 hashes](host-lock.json) in memory. The optional second invocation exports only the 20 changed files, preserving relative paths. Choose a new directory outside both source trees. Neither command modifies the upstream checkout or builds an APK.
 
-For the extended tests on Linux, install Clang 18, GCC/G++, Vulkan development headers and the ASan/UBSan runtimes:
+For the full host patch regression suite on Linux, install Clang 18, GCC/G++, Vulkan development headers and the ASan/UBSan runtimes. Use trusted sources: the tests compile and run synthetic fixtures.
 
 ```sh
 python3 -IB tools/test_host.py "$UPSTREAM"
 ```
 
-The runner rebuilds the intermediate source views in temporary storage and runs 34 suites. Some tests compile and execute synthetic C/C++ fixtures; use trusted sources. Private log assertions and full native builds depending on private generated headers are excluded.
+## Limitations and contributions
 
-## Scope and limitations
+- AYN Thor is the target. Support for other Android devices or drivers is not established. Save thumbnails may be missing on the title screen’s LOAD page, and long opening videos may still drop frames.
+- The reader does not track game progress. Simultaneous touch and controller input, suspend/resume and dual-screen frame times need more hardware testing.
+- When reporting a problem, include the branch, OS version, steps to reproduce, expected behavior and actual result. Omit game files, saves, device identifiers and unredacted logs.
 
-- [Host overlays](ns/android/boot101) are ordered transforms. Use the runner instead of discovering all tests at once: each test needs a particular source stage.
-- [Packaging policies](ns/android/boot101_package) and [archive checks](ns/qa) preserve layout and manifest checks, not personal certificate pins or live signing and installation tools.
-- The device baseline is one Thor. This is not a general Android or Snapdragon compatibility claim. Title-screen LOAD thumbnails may be absent, long opening movies can still stutter, and the full dual-screen lifecycle and performance have not been qualified.
-- Use only materials you have the right to use. There are no instructions for obtaining game files, decrypting them or extracting keys.
+Use only source code and data you have the right to use. This repository excludes game data, firmware, keys, driver binaries, fonts, game icons, walkthrough text and illustrations. It provides no instructions for decryption or key extraction. See the [third-party notices](THIRD_PARTY_NOTICES.md) for component and content terms.

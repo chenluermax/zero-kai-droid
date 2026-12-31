@@ -1,18 +1,27 @@
-# 来源与范围 · Third-party notices
+# 第三方声明 · Third-party notices
 
-本仓库仅供私下审阅，不为整个项目新设开源许可，不对第三方作品授予额外权利。
-This is a private source review. No new project-wide license is granted. Existing third-party terms continue to apply.
+本项目与游戏、设备及下列项目的权利人没有隶属或背书关系。名称仅用于标明兼容对象和来源。以下声明按组件列出，不为整个仓库授予统一许可。
 
-## 宿主 · Host
+This project is unofficial. Names identify compatibility targets and sources, not affiliation or endorsement. These notices apply to the components identified below; they do not grant a repository-wide license.
 
-- Upstream: [shirai91/nx2android](https://github.com/shirai91/nx2android/tree/edb8b502185bb4a67af652296adb93d1d669654f), revision `edb8b502185bb4a67af652296adb93d1d669654f`.
-- The upstream README identifies the project's own code as MIT. The [original MIT notice](licenses/nxnative-MIT.txt) is retained for nxnative (Copyright © 2026 seedds) and the corresponding source excerpts used by the transforms and tests. No complete upstream checkout is bundled.
-- 本项目在上游基础上修改 Android 窗口、渲染、音频、影片和输入行为。上游源文件与第三方组件仍按各自许可处理，修改清单见 [host-lock.json](host-lock.json)。
-- The modifications cover Android presentation, rendering, audio, video and input. See [host-lock.json](host-lock.json) for the touched files. Upstream dependencies and their individual notices are not relicensed by these changes.
+## 原生宿主 · Native host
 
-## 外部材料 · External materials
+[shirai91/nx2android](https://github.com/shirai91/nx2android/tree/edb8b502185bb4a67af652296adb93d1d669654f) · `edb8b502185bb4a67af652296adb93d1d669654f`
 
-- The Android SDK/NDK, JDK, Pillow, compilers, Vulkan headers, Mesa Turnip, libadrenotools, codecs, fonts and shader tooling are **not redistributed** here. Asset names and integrity checks do not convey the underlying files or rights to them. Review the actual inputs and their notices separately before distributing any binary.
-- 下屏分支引用[轨迹系列-Cafe 的剧情攻略](https://trails-game.com/walkthrough/zero-kai-walkthrough/)，保留来源与署名逻辑。原页的许可说明不当然涵盖第三方截图及游戏素材。本仓库不附原页、正文、配图、游戏程序或数据。
-- The reader credits the [walkthrough source](https://trails-game.com/walkthrough/zero-kai-walkthrough/). The page's terms do not establish rights to every third-party screenshot or game asset. Neither the article nor its illustrations are included.
-- 游戏名称和设备名称仅用于说明兼容对象；本项目非官方，未获授权代表相关权利人。Names identify compatibility targets only. This project is not affiliated with or endorsed by their owners.
+补丁和测试引用了上游 `nxnative` 的部分源码，保留其 [MIT 许可与版权声明](licenses/nxnative-MIT.txt)（Copyright © 2026 seedds）。本仓库不附完整上游源码。[变更清单](host-lock.json)列出涉及 Android 显示、渲染、输入、音频和影片播放的文件。
+
+The patches and tests contain excerpts of upstream `nxnative` code. The [MIT notice](licenses/nxnative-MIT.txt) for that code is retained (Copyright © 2026 seedds). A complete upstream checkout is not bundled. The [host manifest](host-lock.json) identifies changes to Android display, rendering, input, audio and video playback.
+
+## 攻略来源 · Walkthrough attribution
+
+[《零之轨迹：改 – 剧情攻略》](https://trails-game.com/walkthrough/zero-kai-walkthrough/) · 轨迹系列 – Cafe · 编辑 / Editor: 1xdi · 完整署名见原页 / See the source page for full credits.
+
+原页标注 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。阅读器工具保留署名、来源和许可链接，说明章节与表格重排、折叠内容展开、图号和图注等改动。仓库不附文章或配图。游戏截图和其他第三方素材须单独核对权利。
+
+The source page identifies [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The reader tools retain credits, source and license links and describe changes to layout, expandable sections, tables, figure numbers and captions. Neither the article nor its images are included. Check rights to screenshots and other third-party assets separately.
+
+## 外部依赖与素材 · External dependencies and assets
+
+Android SDK/NDK、JDK、Pillow、编译器、Vulkan 头文件、Mesa Turnip、libadrenotools、编解码器、字体和着色器工具均不随本仓库分发。游戏程序、数据、图标和其他美术素材也不包含在内。使用或分发含外部组件的构建产物前，请逐项核对其许可和声明。
+
+The Android SDK/NDK, JDK, Pillow, compilers, Vulkan headers, Mesa Turnip, libadrenotools, codecs, fonts and shader tools are not distributed here. Game binaries, data, icons and other artwork are also excluded. Check each dependency’s terms and notices before using or redistributing a build that includes it.
