@@ -2,7 +2,7 @@
 
 [简体中文](README.md) · [Guide branch](https://github.com/chenluermax/zero-kai-thor/tree/feature/thor-guide/ns/android/guide) · [Notices](THIRD_PARTY_NOTICES.md)
 
-**Private source review.** Android host patches for the Asian Chinese 1.0.1 build and an optional offline reader on the lower screen of the AYN Thor. This is an unofficial engineering project, **not a playable download**.
+**Guide branch · run-03 · private source review.** Android host patches for the Asian Chinese 1.0.1 build and an offline reader on the lower screen of the AYN Thor. This is an unofficial engineering project, **not a playable download**.
 
 No game content, APK, keys, firmware, driver binaries, fonts, cover art, walkthrough text or illustrations are included.
 
@@ -13,22 +13,15 @@ No game content, APK, keys, firmware, driver binaries, fonts, cover art, walkthr
 
 ## Quick check
 
-Run from the repository root with Python 3.12. No game, network or Android device is needed.
+Run from the repository root with Python 3.12, Pillow and JDK 17. No game, network or Android device is needed.
 
 ```sh
 python3 -IB tools/check.py
 ```
 
-This verifies the digests of 36 host modules, checks Python syntax and runs six synthetic archive tests. These tests are not signature verification.
+This checks the 36 frozen host modules, six synthetic archive tests, 17 Python guide tests and Java tests for book parsing, routing, navigation and zoom. Add `--android-jar /path/to/sdk/platforms/android-34/android.jar` to compile the nine Android sources. No signing or installation takes place.
 
-To review the reader, install Pillow and JDK 17 locally, then switch branches:
-
-```sh
-git switch feature/thor-guide
-python3 -IB tools/check.py
-```
-
-See the [reader notes](https://github.com/chenluermax/zero-kai-thor/blob/feature/thor-guide/ns/android/guide/README.md).
+Tap the lower screen to start. Use the contents picker, change the font size or open a picture and pinch to zoom. Reading progress is independent of game saves. Focus loss or a display change closes the reader; a stable route brings the button back, never the article. See the [reader notes and verification limits](ns/android/guide/README.md).
 
 ## Reproduce the host changes
 

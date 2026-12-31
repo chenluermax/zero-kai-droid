@@ -2,8 +2,8 @@
 
 [English](README.en.md) · [下屏攻略分支](https://github.com/chenluermax/zero-kai-thor/tree/feature/thor-guide/ns/android/guide) · [来源与范围](THIRD_PARTY_NOTICES.md)
 
-**私人源码审阅版**。针对亚洲中文版 1.0.1 的 Android 宿主补丁和 AYN Thor 双屏阅读器。
-Android host patches and an optional offline second-screen guide reader for *Trails from Zero: Kai* on AYN Thor.
+**下屏攻略分支 · run-03**。这是私人源码审阅版，含亚洲中文版 1.0.1 的 Android 宿主补丁和 AYN Thor 双屏阅读器。
+Android host patches and an offline second-screen guide reader for *Trails from Zero: Kai* on AYN Thor.
 
 仓库不提供游戏本体、APK、密钥、固件、驱动库、商业字体、游戏图标或攻略图文。它能独立验证补丁、复现修改后的宿主源码，**不是下载即玩的移植包**。
 
@@ -16,22 +16,13 @@ Android host patches and an optional offline second-screen guide reader for *Tra
 
 ## 快速核对
 
-在仓库根目录用 Python 3.12 运行，不需要手机、游戏或网络：
+在仓库根目录用 Python 3.12、Pillow 和 JDK 17 运行，不需要手机、游戏或网络：
 
 ```sh
 python3 -IB tools/check.py
 ```
 
-检查 36 个冻结宿主模块的 SHA-256、Python 语法，以及 6 项合成归档测试。归档测试只使用内存夹具，不代表签名通过。
-
-要查看下屏版本：
-
-```sh
-git switch feature/thor-guide
-python3 -IB tools/check.py
-```
-
-该分支另需 Pillow 和 JDK 17。详见[阅读器说明](https://github.com/chenluermax/zero-kai-thor/blob/feature/thor-guide/ns/android/guide/README.md)。
+检查 36 个冻结宿主模块的摘要、6 项合成归档测试、17 项 Python 攻略测试及 Java 的文档解析、路由、导航和缩放。可加 `--android-jar /path/to/sdk/platforms/android-34/android.jar` 联编九个 Android 源文件。详见[下屏操作及输入说明](ns/android/guide/README.md)。这些检查不涉及签名或安装。
 
 ## 复现宿主源码
 
